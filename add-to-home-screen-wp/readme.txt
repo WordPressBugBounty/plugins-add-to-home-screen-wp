@@ -4,7 +4,7 @@ Donate link: https://paypal.me/ziyadbachalany
 Tags: PWA, web app, add to home screen, mobile, multisite
 Requires at least: 6.7
 Tested up to: 7.1
-Stable tag: 2.7.6
+Stable tag: 2.7.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -133,6 +133,12 @@ Both free and Pro versions offer a clean uninstall option. Enable **Delete Data 
 8. Custom-colored bottom bar with Back, Forward, and Share buttons for smooth navigation in PWA mode (Pro feature)
 
 == Changelog ==
+= 2.7.7 =
+* **Fixed**: Android visitors could see the iOS message when the site uses a page cache (WP Rocket, LiteSpeed Cache, Cloudflare…). The right message is now chosen in the visitor's browser, so it works with any cache.
+* **Updated**: iOS instructions follow Safari on iOS 26: the first step is now the ≡ page menu button, to the left of the address bar (instead of •••). The `{more}` placeholder now shows this button.
+* **Improved**: Redesigned balloon, closer to the look of iOS: rounded corners, soft shadow, system font, and new line icons for the Safari buttons (≡, Share, See More, Add to Home Screen).
+* **Improved**: iPads are now recognized even when Safari presents them as a Mac.
+
 = 2.7.6 =
 * **Fixed**: Custom messages saved with the old % placeholders (%site_name, %device, %icon, %add…) are displayed correctly again: they are now automatically converted to the {site_name}, {device}… format.
 

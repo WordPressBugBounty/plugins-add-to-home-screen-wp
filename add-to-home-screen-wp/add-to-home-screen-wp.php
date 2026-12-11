@@ -3,7 +3,7 @@
 Plugin Name: Add to Home Screen & Progressive Web App
 Plugin URI: https://tulipemedia.com/en/add-to-home-screen-wordpress-plugin/
 Description: Turn your WordPress site into a Web App (PWA) with a stylish 'Add to Home Screen' prompt for iOS & Android. Boost engagement without native app costs!
-Version: 2.7.6
+Version: 2.7.7
 Author: Ziyad Bachalany
 Author URI: https://tulipemedia.com
 License: GPL-2.0-or-later
@@ -116,13 +116,13 @@ if (!class_exists('SimpleATHSOptions')) :
             }
             echo '<li><code>{site_name}</code> — ' . esc_html__('site name', 'add-to-home-screen-wp') . '</li>';
             echo '<li><code>{device}</code> — ' . esc_html__('device (iPhone, Android…)', 'add-to-home-screen-wp') . '</li>';
-            echo '<li><code>{more}</code> — ' . esc_html__('••• More Options button', 'add-to-home-screen-wp') . '</li>';
+            echo '<li><code>{more}</code> — ' . esc_html__('≡ page menu button (left of the address bar in Safari)', 'add-to-home-screen-wp') . '</li>';
             echo '<li><code>{icon}</code> — ' . esc_html__('Share icon', 'add-to-home-screen-wp') . '</li>';
             echo '<li><code>{chevron}</code> — ' . esc_html__('See More chevron (∨)', 'add-to-home-screen-wp') . '</li>';
             echo '<li><code>{add}</code> — ' . esc_html__('Add to Home Screen icon', 'add-to-home-screen-wp') . '</li>';
             echo '</ul>';
             echo '<p class="description">' . wp_kses(
-                __('On iOS 16.4+, correct order: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>.', 'add-to-home-screen-wp'),
+                __('In Safari on iOS 26, correct order: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>.', 'add-to-home-screen-wp'),
                 ['code' => []]
             ) . '</p>';
             echo '<p class="description">' . wp_kses(
@@ -1058,13 +1058,10 @@ function simple_aths_add_balloon_config_frontend() {
         return;
     }
 
-    $user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
-    $is_ios = stripos($user_agent, 'iPhone') !== false || stripos($user_agent, 'iPad') !== false;
-    $is_android = stripos($user_agent, 'Android') !== false;
-    $is_chrome = stripos($user_agent, 'Chrome') !== false || stripos($user_agent, 'CriOS') !== false;
-
-    // Only show balloon if enabled for the device
-    if (!($is_ios && $enable_balloon_ios_frontend === 'on') && !($is_android && $install_prompt_android === 'custom_floating_balloon')) {
+    // Rien à afficher si l'infobulle est désactivée sur iOS comme sur Android.
+    // On ne regarde pas ici l'appareil du visiteur : les extensions de cache servent souvent la même page
+    // à tous les mobiles (iPhone et Android). Le choix de l'appareil se fait dans le navigateur (add2home.js).
+    if ($enable_balloon_ios_frontend !== 'on' && $install_prompt_android !== 'custom_floating_balloon') {
         return;
     }
 
@@ -1101,20 +1098,8 @@ function simple_aths_add_balloon_config_frontend() {
         }
     }
 
-    // Get message
+    // Messages iOS et Android : les deux sont envoyés, le navigateur choisit ({device} est remplacé par add2home.js)
     $defaults = SimpleATHSOptions::get_default_settings();
-    $message = $is_ios ? simple_aths_get_setting('new_message_ios') : simple_aths_get_setting('new_message_android');
-    if (empty($message)) {
-        $message = $is_ios ? $defaults['new_message_ios'] : $defaults['new_message_android'];
-    }
-
-    // Replace placeholders
-    $message = str_replace('{site_name}', esc_html(get_bloginfo('name')), $message);
-    $message = str_replace('{network_name}', esc_html(is_multisite() ? get_network()->site_name : get_bloginfo('name')), $message);
-    $message = str_replace('{device}', $is_ios ? 'iPhone' : 'Android', $message);
-    $message = preg_replace("(\r\n|\n|\r)", " ", $message);
-
-    // Sanitize message
     $allowed_html = [
         'center' => [],
         'h4' => [],
@@ -1128,11 +1113,20 @@ function simple_aths_add_balloon_config_frontend() {
         'i' => [],
         'span' => ['class' => []],
     ];
-    $safe_message = wp_kses($message, $allowed_html);
-    if (empty($safe_message)) {
-        $safe_message = $is_ios
-            ? 'Add ' . esc_html(get_bloginfo('name')) . ' to your iPhone now!'
-            : 'Add ' . esc_html(get_bloginfo('name')) . ' to your Android now!';
+    $safe_messages = [];
+    foreach (['ios', 'android'] as $os) {
+        $message = simple_aths_get_setting('new_message_' . $os);
+        if (empty($message)) {
+            $message = $defaults['new_message_' . $os];
+        }
+        $message = str_replace('{site_name}', esc_html(get_bloginfo('name')), $message);
+        $message = str_replace('{network_name}', esc_html(is_multisite() ? get_network()->site_name : get_bloginfo('name')), $message);
+        $message = preg_replace("(\r\n|\n|\r)", " ", $message);
+        $safe_message = wp_kses($message, $allowed_html);
+        if (empty($safe_message)) {
+            $safe_message = 'Add ' . esc_html(get_bloginfo('name')) . ' to your {device} now!';
+        }
+        $safe_messages[$os] = $safe_message;
     }
 
     // Get other settings
@@ -1146,9 +1140,10 @@ function simple_aths_add_balloon_config_frontend() {
     $balloon_icon_url = apply_filters('athswp_balloon_icon_url', $touchicon_url);
 
     // Enqueue scripts and styles
-    $cache_buster = '3.0.0-' . wp_rand(100000, 999999);
-    wp_enqueue_style('simple-aths', plugins_url('add2home.css', __FILE__) . '?v=' . $cache_buster, [], '3.0.0');
-    wp_enqueue_script('simple-aths', plugins_url('add2home.js', __FILE__) . '?v=' . $cache_buster, ['jquery'], '3.0.0', true);
+    // Version du plugin dans l'adresse : les navigateurs rechargent les fichiers à chaque mise à jour
+    $asset_version = get_file_data(__FILE__, ['Version' => 'Version'])['Version'];
+    wp_enqueue_style('simple-aths', plugins_url('add2home.css', __FILE__), [], $asset_version);
+    wp_enqueue_script('simple-aths', plugins_url('add2home.js', __FILE__), ['jquery'], $asset_version, true);
 
     // Generate nonce for AJAX
     $nonce = wp_create_nonce('simple_aths_close_balloon');
@@ -1162,9 +1157,8 @@ function simple_aths_add_balloon_config_frontend() {
                 return;
             }
 
-            window.addToHomeMessage = <?php echo wp_json_encode($safe_message); ?>;
+            window.addToHomeMessages = <?php echo wp_json_encode($safe_messages); ?>;
             window.addToHomeConfig = {
-                message: window.addToHomeMessage,
                 animationIn: '<?php echo esc_js($animationin); ?>',
                 animationOut: '<?php echo esc_js($animationout); ?>',
                 startDelay: <?php echo absint($startdelay * 1000); ?>,
@@ -1181,27 +1175,24 @@ function simple_aths_add_balloon_config_frontend() {
 
             document.addEventListener('DOMContentLoaded', function() {
                 if (typeof addToHome !== 'undefined') {
-                    // Debug to check why balloon might not show
-                    console.log('ATHSWP: Attempting to show balloon - isChrome: <?php echo $is_chrome ? 'true' : 'false'; ?>, isIOS: <?php echo $is_ios ? 'true' : 'false'; ?>, isAndroid: <?php echo $is_android ? 'true' : 'false'; ?>, enableBalloonIOS: <?php echo json_encode($enable_balloon_ios_frontend); ?>');
+                    // Appareil détecté dans le navigateur (et non par le serveur, à cause des caches)
+                    var ua = navigator.userAgent;
+                    var isAndroid = /Android/i.test(ua);
+                    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (!isAndroid && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                    var isChrome = /Chrome|CriOS/i.test(ua);
                     addToHome.show();
-                    // Apply Chrome-specific customizations
-                    var isChrome = <?php echo $is_chrome ? 'true' : 'false'; ?>;
-                    var isAndroid = <?php echo $is_android ? 'true' : 'false'; ?>;
-                    var isIOS = <?php echo $is_ios ? 'true' : 'false'; ?>;
                     if (isChrome && (isAndroid || isIOS)) {
                         var balloon = document.querySelector('#addToHomeScreen');
                         if (balloon) {
-                            console.log('ATHSWP: Applying Chrome customizations - adding addToHomeChrome class');
                             balloon.classList.add('addToHomeChrome');
-                            // Adjust top position based on admin bar presence
+                            // Placer l'infobulle en haut, sous la barre d'administration si elle est là
                             var adminBar = document.querySelector('#wpadminbar');
                             var topOffset = adminBar ? (adminBar.offsetHeight + <?php echo absint($bottomoffset); ?>) : <?php echo absint($bottomoffset); ?>;
                             balloon.style.bottom = 'auto';
                             balloon.style.top = topOffset + 'px';
-                            console.log('ATHSWP: Admin bar ' + (adminBar ? 'present' : 'absent') + ', setting top to ' + topOffset + 'px');
-                            <?php if ($is_android && $install_prompt_android === 'custom_floating_balloon') : ?>
-                            // Make balloon clickable on Android Chrome
-                            console.log('ATHSWP: Setting up clickable balloon for Android Chrome');
+                            <?php if ($install_prompt_android === 'custom_floating_balloon') : ?>
+                            if (isAndroid) {
+                            // Infobulle cliquable sur Android : ouvre la fenêtre d'installation de Chrome
                             let deferredPrompt;
                             window.addEventListener('beforeinstallprompt', function(e) {
                                 console.log('ATHSWP: beforeinstallprompt event fired');
@@ -1225,6 +1216,7 @@ function simple_aths_add_balloon_config_frontend() {
                                     console.log('ATHSWP: No deferredPrompt available');
                                 }
                             });
+                            }
                             <?php endif; ?>
                         } else {
                             console.log('ATHSWP: Balloon element not found');

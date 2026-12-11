@@ -1,126 +1,127 @@
 /**
- * Main container
+ * Infobulle « Ajouter à l'écran d'accueil »
+ * Style inspiré des menus iOS récents : fond clair, coins arrondis, ombre douce, police du système.
  */
- #addToHomeScreen {
+#addToHomeScreen {
     z-index: 9999;
     -webkit-user-select: none;
     user-select: none;
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
     -webkit-touch-callout: none;
-    touch-callout: none;
-    width: 240px;
+    width: 270px;
     font-size: 15px;
-    padding: 20px;
+    padding: 18px 20px;
     text-align: left;
-    font-family: helvetica;
-    background-image: -webkit-gradient(linear, 0 0, 0 100%, color-stop(0, #fff), color-stop(0.02, #eee), color-stop(0.98, #ccc), color-stop(1, #a3a3a3));
-    border: 1px solid #505050;
-    -webkit-border-radius: 8px;
-    -webkit-background-clip: padding-box;
-    color: #333;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
-    line-height: 1.6em;
-    -webkit-box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #fff;
+    border: 0;
+    -webkit-border-radius: 18px;
+    border-radius: 18px;
+    color: #1c1c1e;
+    text-shadow: none;
+    line-height: 1.7em;
+    -webkit-box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 #addToHomeScreen.addToHomeIOS7 {
-    background: #f2f2f2 !important;
-    -webkit-border-radius: 1px !important;
-    border: 1px solid #ccc;
-    -webkit-box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+    background: #fff !important;
+    -webkit-border-radius: 18px !important;
+    border-radius: 18px !important;
+    border: 0;
 }
 
 #addToHomeScreen.addToHomeIpad,
 #addToHomeScreen.addToHomeAndroid {
-    width: 268px;
-    font-size: 18px;
-    padding: 14px;
+    width: 290px;
+    font-size: 16px;
+    padding: 16px 18px;
     position: fixed !important;
 }
 
 /**
- * The 'wide' class is added when the popup contains the touch icon
+ * La classe « wide » est ajoutée quand l'infobulle contient l'icône du site
  */
 #addToHomeScreen.addToHomeWide {
-    width: 296px;
+    width: 310px;
 }
 
 #addToHomeScreen.addToHomeIpad.addToHomeWide,
 #addToHomeScreen.addToHomeAndroid.addToHomeWide {
-    width: 320px;
-    font-size: 18px;
-    padding: 14px;
+    width: 330px;
 }
 
 /**
- * The balloon arrow
+ * Pointe de l'infobulle (vers la barre de Safari, en bas)
  */
-#addToHomeScreen .addToHomeArrow {
+#addToHomeScreen .addToHomeArrow,
+#addToHomeScreen.addToHomeIOS7 .addToHomeArrow {
     position: absolute;
-    background-image: -webkit-gradient(linear, 0 0, 100% 100%, color-stop(0, rgba(204, 204, 204, 0)), color-stop(0.4, rgba(204, 204, 204, 0)), color-stop(0.4, #ccc));
-    border-width: 0 1px 1px 0;
-    border-style: solid;
-    border-color: #505050;
+    background: #fff !important;
+    background-image: none !important;
+    border: 0 !important;
     width: 16px;
     height: 16px;
     -webkit-transform: rotateZ(45deg);
-    bottom: -9px;
+    transform: rotate(45deg);
+    bottom: -7px;
     left: 50%;
     margin-left: -8px;
-    -webkit-box-shadow: inset -1px -1px 0 #a9a9a9;
-    -webkit-border-bottom-right-radius: 2px;
-}
-
-#addToHomeScreen.addToHomeIOS7 .addToHomeArrow {
-    background-image: -webkit-gradient(linear, 0 0, 100% 100%, color-stop(0, rgba(204, 204, 204, 0)), color-stop(0.4, rgba(204, 204, 204, 0)), color-stop(0.4, #f2f2f2)) !important;
-    -webkit-box-shadow: inset -1px -1px 0 #fff !important;
-    border-color: #ccc !important;
+    -webkit-box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.06) !important;
+    -webkit-border-bottom-right-radius: 3px;
+    border-bottom-right-radius: 3px;
 }
 
 /**
- * The balloon arrow for iPad and Android
+ * Pointe vers le haut pour l'iPad et Android (infobulle en haut de l'écran)
  */
 #addToHomeScreen.addToHomeIpad .addToHomeArrow,
 #addToHomeScreen.addToHomeAndroid .addToHomeArrow {
     -webkit-transform: rotateZ(-135deg);
-    background-image: -webkit-gradient(linear, 0 0, 100% 100%, color-stop(0, rgba(238, 238, 238, 0)), color-stop(0.4, rgba(238, 238, 238, 0)), color-stop(0.4, #eee));
-    -webkit-box-shadow: inset -1px -1px 0 #fff;
-    top: -9px;
+    transform: rotate(-135deg);
+    top: -7px;
     bottom: auto;
     left: 50%;
 }
 
 /**
- * Close button
+ * Bouton de fermeture
  */
-#addToHomeScreen .addToHomeClose {
+#addToHomeScreen .addToHomeClose,
+#addToHomeScreen.addToHomeIOS7 .addToHomeClose,
+#addToHomeScreen.addToHomeAndroid .addToHomeClose {
     -webkit-box-sizing: border-box;
+    box-sizing: border-box;
     position: absolute;
-    right: 4px;
-    top: 4px;
-    width: 18px;
-    height: 18px;
-    line-height: 14px;
-    text-align: center;
-    text-indent: 1px;
-    -webkit-border-radius: 9px;
-    background: rgba(0, 0, 0, 0.12);
-    color: #888;
-    -webkit-box-shadow: 0 1px 0 #fff;
-    font-size: 16px;
-}
-
-#addToHomeScreen.addToHomeIOS7 .addToHomeClose {
-    line-height: 12px;
-    padding-right: 1px;
-    background: transparent;
-    border: 1px solid #888;
+    right: 10px;
+    top: 10px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    text-indent: 0;
+    line-height: 1;
+    -webkit-border-radius: 12px;
+    border-radius: 12px;
+    background: rgba(120, 120, 128, 0.16);
+    border: 0;
+    color: #6e6e73;
     -webkit-box-shadow: none;
+    box-shadow: none;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
 }
 
 /**
- * The '+' icon, displayed only on iOS < 4.2 or Android
+ * Icône « + » des très anciennes versions d'iOS
  */
 #addToHomeScreen .addToHomePlus {
     font-weight: bold;
@@ -128,102 +129,106 @@
 }
 
 /**
- * Intro line (first line of the balloon message)
+ * Ligne d'introduction (première ligne du message)
  */
 #addToHomeScreen .addToHomeIntro {
     display: block;
-    font-size: 1.1em;
-    margin-bottom: 4px;
+    font-size: 1.08em;
+    margin: 0 22px 8px 0;
+    line-height: 1.4em;
+}
+
+/* Le <br> qui suit l'intro créerait une ligne vide : l'intro est déjà sur sa propre ligne */
+#addToHomeScreen .addToHomeIntro + br {
+    display: none;
 }
 
 /**
- * Common base for all inline iOS-style action icons
+ * Icônes des boutons de Safari, dessinées au trait comme celles d'iOS.
+ * Dessinées en masque : elles prennent la couleur du texte (currentColor).
+ * .addToHomeEllipsis est gardé pour la compatibilité : il affiche désormais le bouton ≡ (menu de la page).
  */
 #addToHomeScreen .addToHomeShare,
 #addToHomeScreen .addToHomeadd,
 #addToHomeScreen .addToHomeEllipsis,
-#addToHomeScreen .addToHomeChevron {
+#addToHomeScreen .addToHomeMenu,
+#addToHomeScreen .addToHomeChevron,
+.addToHomeShare,
+.addToHomeadd,
+.addToHomeEllipsis,
+.addToHomeMenu,
+.addToHomeChevron {
     display: inline-block;
-    vertical-align: -4px;
-    background-repeat: no-repeat;
-    background-position: center center;
+    width: 22px;
+    height: 22px;
+    margin: 0 2px;
+    vertical-align: -5px;
+    background-color: currentColor;
+    background-image: none;
     text-indent: -9999em;
     overflow: hidden;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+/* Étape 1 : bouton ≡ « Menu de la page », à gauche de l'adresse dans Safari (iOS 26) */
+#addToHomeScreen .addToHomeEllipsis,
+#addToHomeScreen .addToHomeMenu,
+.addToHomeEllipsis,
+.addToHomeMenu {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.5 7h15M4.5 12h15M4.5 17h9.5'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4.5 7h15M4.5 12h15M4.5 17h9.5'/%3E%3C/svg%3E");
+}
+
+/* Étape 2 : bouton Partager (carré et flèche vers le haut) */
+#addToHomeScreen .addToHomeShare,
+.addToHomeShare {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8v11.4M8.3 6.4 12 2.8l3.7 3.6'/%3E%3Cpath d='M8.6 9.4H7.4a2.2 2.2 0 0 0-2.2 2.2v7.4a2.2 2.2 0 0 0 2.2 2.2h9.2a2.2 2.2 0 0 0 2.2-2.2v-7.4a2.2 2.2 0 0 0-2.2-2.2h-1.2'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8v11.4M8.3 6.4 12 2.8l3.7 3.6'/%3E%3Cpath d='M8.6 9.4H7.4a2.2 2.2 0 0 0-2.2 2.2v7.4a2.2 2.2 0 0 0 2.2 2.2h9.2a2.2 2.2 0 0 0 2.2-2.2v-7.4a2.2 2.2 0 0 0-2.2-2.2h-1.2'/%3E%3C/svg%3E");
+}
+
+/* Étape 3 : « En voir plus » (chevron vers le bas dans un cercle) */
+#addToHomeScreen .addToHomeChevron,
+.addToHomeChevron {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.3 10.4 3.7 3.7 3.7-3.7'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8.3 10.4 3.7 3.7 3.7-3.7'/%3E%3C/svg%3E");
+}
+
+/* Étape 4 : « Ajouter à l'écran d'accueil » (+ dans un carré arrondi) */
+#addToHomeScreen .addToHomeadd,
+.addToHomeadd {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.6' y='3.6' width='16.8' height='16.8' rx='4.2'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.6' y='3.6' width='16.8' height='16.8' rx='4.2'/%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3C/svg%3E");
 }
 
 /**
- * The 'share' icon (box with up-arrow) — step 2: Partager
- */
-#addToHomeScreen .addToHomeShare {
-    width: 20px;
-    height: 20px;
-    background-size: 20px 20px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSIjZTVlNWVhIi8+PHBhdGggZD0iTTEwIDMuNXY3IiBzdHJva2U9IiMzYzNjNDMiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNNy41IDZMMTAgMy41IDEyLjUgNiIgc3Ryb2tlPSIjM2MzYzQzIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTcuNSA4LjVINmExIDEgMCAwMC0xIDF2NWExIDEgMCAwMDEgMWg4YTEgMSAwIDAwMS0xdi01YTEgMSAwIDAwLTEtMWgtMS41IiBzdHJva2U9IiMzYzNjNDMiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48L3N2Zz4=");
-}
-
-/**
- * The '+ in square' icon — step 4: Add to Home Screen
- */
-#addToHomeScreen .addToHomeadd {
-    width: 20px;
-    height: 20px;
-    background-size: 20px 20px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSIjZTVlNWVhIi8+PHBhdGggZD0iTTEwIDZ2OE02IDEwaDgiIHN0cm9rZT0iIzNjM2M0MyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48L3N2Zz4=");
-}
-
-/**
- * The touch icon (if available)
+ * Icône du site (si disponible)
  */
 #addToHomeScreen .addToHomeTouchIcon {
     display: block;
     float: left;
-    -webkit-border-radius: 6px;
-    border-radius: 6px;
-    -webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 0 2px rgba(255, 255, 255, 0.9);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 0 2px rgba(255, 255, 255, 0.9);
+    -webkit-border-radius: 13px;
+    border-radius: 13px;
+    -webkit-box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     background-repeat: no-repeat;
     width: 57px;
     height: 57px;
     -webkit-background-size: 57px 57px;
     background-size: 57px 57px;
-    margin: 0 12px 3px 0;
-    border: 0px solid #c2c2c2;
+    margin: 0 12px 6px 0;
+    border: 0;
     -webkit-background-clip: padding-box;
     background-clip: padding-box;
 }
 
-/* Ajustement de la croix de fermeture sur Android */
-#addToHomeScreen.addToHomeAndroid .addToHomeClose {
-    line-height: 16px; /* Ajuste la hauteur de ligne pour centrer verticalement */
-    display: flex; /* Utilise flexbox pour un centrage précis */
-    align-items: center; /* Centre verticalement */
-    justify-content: center; /* Centre horizontalement */
-    text-indent: 0; /* Supprime le décalage horizontal */
-}
-
-/**
- * The '•••' (More Options) icon — step 1: Safari bottom bar
- */
-#addToHomeScreen .addToHomeEllipsis {
-    width: 30px;
-    height: 20px;
-    background-size: 30px 20px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDMwIDIwIj48cmVjdCB3aWR0aD0iMzAiIGhlaWdodD0iMjAiIHJ4PSI0IiBmaWxsPSIjZTVlNWVhIi8+PGNpcmNsZSBjeD0iOCIgY3k9IjEwIiByPSIyLjIiIGZpbGw9IiMzYzNjNDMiLz48Y2lyY2xlIGN4PSIxNSIgY3k9IjEwIiByPSIyLjIiIGZpbGw9IiMzYzNjNDMiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjEwIiByPSIyLjIiIGZpbGw9IiMzYzNjNDMiLz48L3N2Zz4=");
-}
-
-/**
- * The '∨' chevron icon — step 3: "En voir plus / See More" in share sheet
- */
-#addToHomeScreen .addToHomeChevron {
-    width: 20px;
-    height: 20px;
-    background-size: 20px 20px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj48Y2lyY2xlIGN4PSIxMCIgY3k9IjEwIiByPSIxMCIgZmlsbD0iI2U1ZTVlYSIvPjxwYXRoIGQ9Ik02LjUgOC41bDMuNSAzLjUgMy41LTMuNSIgc3Ryb2tlPSIjM2MzYzQzIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PC9zdmc+");
-}
-
-/* Prevent balloon from stretching to full screen height on Chrome Android/iOS */
+/* Empêche l'infobulle de s'étirer sur toute la hauteur dans Chrome (Android/iOS) */
 #addToHomeScreen.addToHomeChrome {
     bottom: auto !important;
     height: auto !important;
-    max-height: 200px !important; /* Adjust as needed based on content */
+    max-height: 200px !important;
 }

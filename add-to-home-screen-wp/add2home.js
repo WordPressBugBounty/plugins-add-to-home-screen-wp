@@ -1,6 +1,8 @@
 var addToHome = (function (w) {
     var nav = w.navigator,
-        isIDevice = 'platform' in nav && (/iphone|ipod|ipad/gi).test(nav.platform),
+        // iPadOS se présente comme un Mac : on le reconnaît à son écran tactile (et pas Android)
+        isIPadOS = nav.platform === 'MacIntel' && nav.maxTouchPoints > 1 && !(/Android/i).test(nav.userAgent),
+        isIDevice = 'platform' in nav && ((/iphone|ipod|ipad/i).test(nav.platform) || isIPadOS),
         isMobileChrome = /Android/i.test(navigator.userAgent) && /Chrome\/[.0-9]*/.test(navigator.userAgent) && nav.userAgent.indexOf("Version") == -1,
         isIPad,
         isRetina,
@@ -123,7 +125,7 @@ var addToHome = (function (w) {
         }
         if (!options.autostart) options.hookOnLoad = false;
 
-        isIPad = (/ipad/gi).test(nav.platform);
+        isIPad = (/ipad/i).test(nav.platform) || isIPadOS;
         isRetina = w.devicePixelRatio && w.devicePixelRatio > 1;
         isSafari = isIDevice && (/Safari/i).test(nav.appVersion) && !(/CriOS/i).test(nav.appVersion);
         isStandalone = nav.standalone || w.matchMedia('(display-mode: standalone)').matches;
@@ -161,14 +163,16 @@ var addToHome = (function (w) {
         }
 
         var touchIcon = '',
-            platform = isMobileChrome ? 'Android' : nav.platform.split(' ')[0];
+            platform = isMobileChrome ? 'Android' : (isIPad ? 'iPad' : nav.platform.split(' ')[0]);
 
         balloon = document.createElement('div');
         balloon.id = 'addToHomeScreen';
         balloon.style.cssText += 'left:-9999px;-webkit-transition-property:-webkit-transform,opacity;-webkit-transition-duration:0;-webkit-transform:translate3d(0,0,0);position:' + (OSVersion < 5 ? 'absolute' : 'fixed');
 
-        // Utiliser addToHomeMessage directement
-        var message = w.addToHomeMessage || '';
+        // Choisir le message selon l'appareil, ici dans le navigateur : la page peut venir d'un cache
+        // fabriqué pour un autre appareil (un iPhone), on ne peut donc pas se fier au choix du serveur.
+        var messages = w.addToHomeMessages || null,
+            message = messages ? (isMobileChrome ? messages.android : messages.ios) : (w.addToHomeMessage || '');
         console.log('ATHSWP: Using message = ', message);
         if (!message) {
             console.error('ATHSWP: Message is empty, falling back to default');

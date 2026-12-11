@@ -675,8 +675,8 @@ msgid "device (iPhone, Android…)"
 msgstr "Gerät (iPhone, Android…)"
 
 #: add-to-home-screen-wp.php:119
-msgid "••• More Options button"
-msgstr "Schaltfläche ••• Weitere Optionen"
+msgid "≡ page menu button (left of the address bar in Safari)"
+msgstr "Schaltfläche ≡ Seitenmenü (links neben der Adresse in Safari)"
 
 #: add-to-home-screen-wp.php:120
 msgid "Share icon"
@@ -691,8 +691,8 @@ msgid "Add to Home Screen icon"
 msgstr "Symbol Zum Home-Bildschirm hinzufügen"
 
 #: add-to-home-screen-wp.php:124
-msgid "On iOS 16.4+, correct order: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>."
-msgstr "Ab iOS 16.4+, korrekte Reihenfolge: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>."
+msgid "In Safari on iOS 26, correct order: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>."
+msgstr "In Safari unter iOS 26, richtige Reihenfolge: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>."
 
 #: add-to-home-screen-wp.php:128
 msgid "Supported HTML: <code>&lt;strong&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;br&gt;</code>. For a larger intro line: <code>&lt;span class=\"addToHomeIntro\"&gt;…&lt;/span&gt;</code>."

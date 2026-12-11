@@ -580,7 +580,7 @@ msgid "device (iPhone, Android…)"
 msgstr ""
 
 #: add-to-home-screen-wp.php:119
-msgid "••• More Options button"
+msgid "≡ page menu button (left of the address bar in Safari)"
 msgstr ""
 
 #: add-to-home-screen-wp.php:120
@@ -596,7 +596,7 @@ msgid "Add to Home Screen icon"
 msgstr ""
 
 #: add-to-home-screen-wp.php:124
-msgid "On iOS 16.4+, correct order: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>."
+msgid "In Safari on iOS 26, correct order: <code>{more}</code> → <code>{icon}</code> → <code>{chevron}</code> → <code>{add}</code>."
 msgstr ""
 
 #: add-to-home-screen-wp.php:128
