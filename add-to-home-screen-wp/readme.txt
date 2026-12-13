@@ -3,8 +3,8 @@ Contributors: tulipwork
 Donate link: https://paypal.me/ziyadbachalany
 Tags: PWA, web app, add to home screen, mobile, multisite
 Requires at least: 6.7
-Tested up to: 7.1
-Stable tag: 2.7.7
+Tested up to: 7.2
+Stable tag: 2.7.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -123,8 +123,8 @@ Yes! The plugin is fully compatible with multisite. When activated network-wide,
 Both free and Pro versions offer a clean uninstall option. Enable **Delete Data on Uninstall** in **Settings > Add to Home Screen** to remove all plugin data. Uncheck it to preserve settings for reinstallation.
 
 == Screenshots ==
-1. Customizable floating balloon prompting users to add the site to their home screen.
-2. Another example of the floating balloon in action on iOS.
+1. Customizable floating balloon prompting users to add the site to their home screen, with the Safari steps of iOS 26.
+2. Another example of the floating balloon in action on iOS, showing your site icon.
 3. Installing the site as a web app on iOS — one tap to add it to the home screen.
 4. Android install button prompting users to add the site to their home screen.
 5. Free plugin settings page for easy configuration.
@@ -133,6 +133,13 @@ Both free and Pro versions offer a clean uninstall option. Enable **Delete Data 
 8. Custom-colored bottom bar with Back, Forward, and Share buttons for smooth navigation in PWA mode (Pro feature)
 
 == Changelog ==
+= 2.7.9 =
+* **Compatibility**: Tested with WordPress 7.2.
+* **Fixed**: PHP deprecation notice ("Passing null to parameter #4 ($path)") on the main site of a multisite network.
+
+= 2.7.8 =
+* **Fixed**: When the balloon shows your site icon, all the steps now line up below the icon (the first step was squeezed next to it).
+
 = 2.7.7 =
 * **Fixed**: Android visitors could see the iOS message when the site uses a page cache (WP Rocket, LiteSpeed Cache, Cloudflare…). The right message is now chosen in the visitor's browser, so it works with any cache.
 * **Updated**: iOS instructions follow Safari on iOS 26: the first step is now the ≡ page menu button, to the left of the address bar (instead of •••). The `{more}` placeholder now shows this button.

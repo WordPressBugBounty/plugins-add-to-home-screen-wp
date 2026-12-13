@@ -3,7 +3,7 @@
 Plugin Name: Add to Home Screen & Progressive Web App
 Plugin URI: https://tulipemedia.com/en/add-to-home-screen-wordpress-plugin/
 Description: Turn your WordPress site into a Web App (PWA) with a stylish 'Add to Home Screen' prompt for iOS & Android. Boost engagement without native app costs!
-Version: 2.7.7
+Version: 2.7.9
 Author: Ziyad Bachalany
 Author URI: https://tulipemedia.com
 License: GPL-2.0-or-later
@@ -1067,7 +1067,7 @@ function simple_aths_add_balloon_config_frontend() {
 
     // Generate or retrieve UUID
     $uuid = isset($_COOKIE['simple_aths_uuid']) ? sanitize_text_field($_COOKIE['simple_aths_uuid']) : wp_generate_uuid4();
-    $cookie_path = is_multisite() ? parse_url(get_site_url(), PHP_URL_PATH) : '/';
+    $cookie_path = is_multisite() ? (parse_url(get_site_url(), PHP_URL_PATH) ?: '/') : '/';
     setcookie('simple_aths_uuid', $uuid, time() + (365 * DAY_IN_SECONDS), $cookie_path);
 
     // Check returning visitors
@@ -1266,7 +1266,7 @@ function simple_aths_close_balloon() {
     }
 
     // Set session cookie
-    $cookie_path = is_multisite() ? parse_url(get_site_url(), PHP_URL_PATH) : '/';
+    $cookie_path = is_multisite() ? (parse_url(get_site_url(), PHP_URL_PATH) ?: '/') : '/';
     setcookie('simple_aths_session_closed', '1', 0, $cookie_path); // Session cookie (expires when browser closes)
 
     // Set expiration transient

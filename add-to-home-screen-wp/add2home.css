@@ -138,6 +138,12 @@
     line-height: 1.4em;
 }
 
+/* Avec l'icône du site (57 px + marge), l'intro occupe toute la hauteur de l'icône :
+   les étapes commencent toutes sous l'icône, au lieu que la première se glisse à sa droite. */
+#addToHomeScreen.addToHomeWide .addToHomeIntro {
+    min-height: 63px;
+}
+
 /* Le <br> qui suit l'intro créerait une ligne vide : l'intro est déjà sur sa propre ligne */
 #addToHomeScreen .addToHomeIntro + br {
     display: none;
